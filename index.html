@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Theme launch checklist · ThemeMuse</title>
+<meta name="description" content="Test a website before and after switching themes. Choose a checklist for WordPress, publishing, stores or services, record issues and download a handoff report.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#192d29;--muted:#50625d;--edge:#d5dfd9;--light:#f5f7f3;--accent:#d7f985;--green:#175842}
+body{margin:0;background:var(--light);font:16px/1.55 system-ui,sans-serif;color:var(--ink)}
+main,footer,header{max-width:1100px;padding:0 5%;margin:auto}
+header,.row,.actions,.stats,.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;padding-block:22px}
+.logo{display:flex;align-items:center;font-size:21px;font-weight:750;letter-spacing:-1px;gap:8px}
+.logo svg{width:33px;height:33px}
+small,.sub,footer{color:var(--muted);font-size:14px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(32px,6.3vw,63px);letter-spacing:-.055em;line-height:1.02;margin:14px 0}
+h2{font-size:23px;letter-spacing:-.04em}
+h3{font-size:17px;letter-spacing:-.015em}
+#intro{padding:clamp(20px,4vw,42px);background:var(--ink);border-radius:22px;color:white}
+#intro p{color:#d5e3dd;max-width:610px}
+.kicker{font:600 12px/1.35 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.stats{margin-top:25px;justify-content:space-between;font-size:14px}
+progress{display:block;width:100%;height:9px;margin:10px 0 0;border:0;border-radius:10px;overflow:hidden;background:#40514c;accent-color:var(--accent)}
+progress::-webkit-progress-bar{background:#40514c}progress::-webkit-progress-value{background:var(--accent)}progress::-moz-progress-bar{background:var(--accent)}
+button,select,input,textarea{font:inherit;color:inherit;border:1px solid #abbab3;border-radius:9px;background:white;padding:10px 12px;min-width:0;max-width:100%}
+button,select{cursor:pointer}button{font-weight:600;font-size:14px;min-height:44px}
+button:hover{border-color:var(--green);background:#ebf4e2}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+button.primary:hover{background:#bcdf6c}
+a{color:var(--green);text-underline-offset:3px}
+:focus-visible{outline:3px solid #4687ef;outline-offset:3px}
+.controls{margin:24px 0 12px;align-items:flex-end}
+.controls label{flex:1 1 160px;font-size:14px;font-weight:650}
+.controls label:first-child{flex-grow:2}
+.controls :is(input,select){display:block;width:100%;margin-top:6px;height:46px;font-weight:400;font-size:16px}
+.actions{margin-top:24px}
+.row{justify-content:space-between;margin:26px 0 10px}
+.row label{cursor:pointer}
+input[type=checkbox]{width:18px;height:18px;vertical-align:middle;accent-color:var(--green)}
+section{margin-bottom:23px}
+article{background:white;padding:20px 22px;border:1px solid var(--edge);border-bottom:0;display:grid;grid-template-columns:1fr 148px;gap:6px 24px;align-items:start}
+article:first-of-type{border-radius:15px 15px 0 0}
+article:last-of-type{border-radius:0 0 15px 15px;border-bottom:1px solid var(--edge)}
+article:only-of-type{border-radius:15px}
+article p{font-size:15px;color:var(--muted);margin-top:5px}
+article select{width:100%;font-size:15px}
+article[data-state=Pass] select{background:#e1f7e8;color:#184d35}
+article[data-state=Issue] select{background:#ffebe1;color:#903109}
+details{grid-column:1/-1}
+summary{cursor:pointer;font-size:14px;color:var(--green);width:fit-content;padding:5px 0}
+textarea{width:100%;resize:vertical}
+footer{padding-block:12px 45px;overflow-wrap:anywhere}
+footer p{margin-top:12px}
+#printTitle,.printNote{display:none}
+@media(max-width:640px){header,footer,main{padding-inline:14px}article{grid-template-columns:1fr;padding:16px}article select{margin-top:5px}header small{font-size:12px}.actions{gap:8px}.controls label{flex-basis:100%}.stats{gap:4px}.actions button{padding:10px;font-size:13px}}
+@media print{body{background:white;color:black}main,header,footer{padding:0}header,.actions,.controls,.sub,details,progress,#intro>p,.kicker,.row button,.row label,footer button{display:none}#intro{background:none;color:black;padding:0}h1{font-size:26px}article{break-inside:avoid;display:block;padding:10px 4px;border:0;border-top:1px solid #ccc}article select{width:auto;border:0;padding:0;appearance:none}#printTitle,.printNote{display:block;white-space:pre-wrap;overflow-wrap:anywhere}h2{break-after:avoid}.stats,.row{margin:10px 0}footer{font-size:11px}}
+</style></head><body>
+<header><div class="logo"><svg aria-hidden="true" viewBox="0 0 36 36"><rect width="36" height="36" fill="#192d29" rx="10"/><path d="M7 10h22v5H19v12h-5V15H7zm16 9h6v8h-6z" fill="#d7f985"/></svg>ThemeMuse</div><small>Manual QA · Offline ready</small></header>
+<main>
+<div id="intro"><div class="kicker">Website testing</div>
+<h1>Theme launch checklist</h1>
+<p>Pick a site type. Try each task on a real page, record what broke and export the results for your team.</p>
+<h2 id="printTitle"></h2>
+<div class="stats" aria-live="polite"><strong id="reviewed"></strong><span id="summary"></span></div>
+<progress id="bar" aria-label="Checks reviewed"></progress></div>
+<div class="controls">
+<label>Project<input id="project" maxlength="110" placeholder="Project or build name"></label>
+<label>Site type<select id="profile"></select></label>
+<label>Test setup<input id="setup" maxlength="140" placeholder="Browser, width, date"></label>
+</div>
+<p class="sub" id="privacy">Notes are temporary. Download a report before leaving. Keep personal data and credentials out of notes.</p>
+<div class="actions"><button type="button" id="save" class="primary">Download full report ↓</button><button type="button" id="print">Print view / PDF</button><button type="button" id="clear">Reset</button></div>
+<div class="row"><label><input id="issues" type="checkbox"> Show issues only</label><small>Shared tasks keep their results when you change type. Text reports include the active type only.</small></div>
+<noscript>Open CHECKLIST.md for the printable version or enable JavaScript for interactive results.</noscript><div id="list"></div>
+</main>
+<footer><h2>Field notes</h2>
+<p>Need a realistic test task? <a href="https://thememuse.com/showcase/">Compare layouts using real content</a>. For a slow page, <a href="https://thememuse.com/wordpress-theme-speed-optimization-complete-2026-guide/">measure WordPress theme speed</a> before changing settings.</p>
+<p>Built by <a href="https://thememuse.com/">ThemeMuse</a> · <a href="https://github.com/thememuse/theme-launch-checklist">Source and offline copy</a></p></footer>
+<script>
+'use strict';
+const sections={
+  "Layout": [
+    [
+      "long",
+      "Try the longest title",
+      "Use a two-line menu label and an 85-character headline at 320 px. Check that the next action stays visible and no text overlaps."
+    ],
+    [
+      "image",
+      "Swap the hero image",
+      "Try one portrait photo and one landscape photo. Check the focal point on a narrow phone and on a wide screen."
+    ],
+    [
+      "zoom",
+      "Enlarge the text",
+      "At 200% zoom, open the navigation and reach the last item. Look for clipped labels, offscreen controls and horizontal scrolling."
+    ],
+    [
+      "missing",
+      "Remove optional content",
+      "Preview a page without a featured image or excerpt. Check for a blank panel, broken image or empty link."
+    ]
+  ],
+  "Interaction": [
+    [
+      "keys",
+      "Complete a task by keyboard",
+      "Use Tab and Shift+Tab to open a menu and follow a link. Check the focus ring, logical order and focus after closing the menu."
+    ],
+    [
+      "touch",
+      "Test the sticky header",
+      "On a phone, follow an in-page link and open the on-screen keyboard. Keep headings, labels and submit controls clear of overlays."
+    ],
+    [
+      "motion",
+      "Check reduced motion",
+      "Enable reduced motion on your device, reload and try the same task. Check that important text appears without waiting for an animation."
+    ],
+    [
+      "error",
+      "Recover from an error",
+      "On staging, leave a required field blank. Find its error without relying on color and confirm that valid entries survive the correction."
+    ]
+  ],
+  "WordPress": [
+    [
+      "blocks",
+      "Compare the editor and the front end",
+      "Preview a page with a wide image, nested list, caption and button. Compare editor spacing with the signed-out page."
+    ],
+    [
+      "navigation",
+      "Check menu assignments",
+      "Open the header and footer on a post, page and archive. Test each primary menu destination and check that no menu points to the demo site."
+    ],
+    [
+      "sample",
+      "Replace sample content",
+      "Search the staging site for example addresses, placeholder pages and demo images. Check links in buttons and reusable blocks as well as body copy."
+    ],
+    [
+      "template",
+      "Test the fallback templates",
+      "Open a search with no results and a missing URL. Check the recovery links and confirm the missing page returns HTTP 404."
+    ]
+  ],
+  "Publishing": [
+    [
+      "author",
+      "Read a real article",
+      "Open a long post on a phone. Follow the byline and category, then return and check that headings and captions remain readable."
+    ],
+    [
+      "archive",
+      "Browse older work",
+      "Find a post beyond the first archive page. Open it and return using Back. Confirm you can resume browsing where you left off."
+    ],
+    [
+      "share",
+      "Check a shared link",
+      "Inspect the page title, description and social image. Make sure they describe the individual article and use its intended public URL."
+    ]
+  ],
+  "Store": [
+    [
+      "variant",
+      "Change a product option",
+      "On a test product, switch between two variants and an unavailable option. Verify the image, price, stock message and selected option agree."
+    ],
+    [
+      "cart",
+      "Edit a test cart",
+      "Use a sandbox store. Update a quantity, remove a line and return to the catalog. Check totals and the empty state. Do not place a live order."
+    ],
+    [
+      "catalog",
+      "Find an item two ways",
+      "Find one item through a category and again through search. Compare price, availability and product name across both routes."
+    ]
+  ],
+  "Services": [
+    [
+      "scope",
+      "Find a service from the homepage",
+      "Ask someone to find what is included, where the service is offered and how to make an inquiry. Record the first label they hesitate over."
+    ],
+    [
+      "inquiry",
+      "Try a test inquiry",
+      "Use a staging form with a test inbox. Verify the confirmation, reply address and selected service. Use synthetic details."
+    ],
+    [
+      "calendar",
+      "Check scheduling details",
+      "If booking is available, check the time zone, duration and cancellation instructions before the final step. Avoid reserving a real appointment."
+    ]
+  ],
+  "Release": [
+    [
+      "speed",
+      "Compare a cold page load",
+      "Compare three cold loads before and after the theme change on the same page, device and network. Record the median LCP for each and note any new layout shift."
+    ],
+    [
+      "url",
+      "Verify the public URL",
+      "After launch, open the final URL signed out. Confirm HTTP 200, the intended canonical and index settings, and check that staging remains private."
+    ],
+    [
+      "restore",
+      "Record the fallback plan",
+      "Name the person responsible for restoring the previous theme and verify the backup on staging. Record what would trigger a rollback."
+    ],
+    [
+      "cache",
+      "Retest the cached page",
+      "Open a fresh browser session after cache refresh. Check that navigation, images and styles match the approved preview on mobile and desktop."
+    ]
+  ]
+}, profiles={
+  "General": [
+    "Layout",
+    "Interaction",
+    "Release"
+  ],
+  "WordPress": [
+    "Layout",
+    "Interaction",
+    "WordPress",
+    "Release"
+  ],
+  "Publication": [
+    "Layout",
+    "Interaction",
+    "WordPress",
+    "Publishing",
+    "Release"
+  ],
+  "Store": [
+    "Layout",
+    "Interaction",
+    "Store",
+    "Release"
+  ],
+  "Services": [
+    "Layout",
+    "Interaction",
+    "Services",
+    "Release"
+  ]
+};
+const by=id=>document.getElementById(id);
+const records=new Map(), active=()=>profiles[by('profile').value], states=['Untested','Pass','Issue','N/A'];
+const all=()=>active().flatMap(k=>sections[k]);
+const read=id=>records.get(id)||{state:states[0],note:''};
+function element(tag,txt){const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;return n}
+for(const name of Object.keys(profiles))by('profile').add(new Option(name,name));
+by('profile').value='WordPress';
+function update(){
+ const total=all().length, count=s=>all().filter(([id])=>read(id).state===s).length;
+ const done=total-count('Untested');
+ by('bar').max=total;by('bar').value=done;by('reviewed').textContent=done+' of '+total+' reviewed';
+ by('summary').textContent=count('Pass')+' passed · '+count('Issue')+' issues · '+count('N/A')+' N/A';
+ by('printTitle').textContent=[by('project').value,by('profile').value,by('setup').value].filter(Boolean).join(' / ');
+}
+function draw(){
+ const l=by('list');l.replaceChildren();
+ for(const name of active()){
+  const block=element('section'), heading=element('div');heading.className='row';heading.append(element('h2',name));block.append(heading);
+  for(const [id,title,desc] of sections[name]){
+   const r=read(id);if(by('issues').checked&&r.state!=='Issue')continue;
+   const card=element('article'),copy=element('div'),sel=element('select'),fold=element('details'),hint=element('summary'),note=element('textarea'),printed=element('div');
+   copy.append(element('h3',title),element('p',desc));card.dataset.state=r.state;
+   for(const s of states)sel.add(new Option(s,s));sel.value=r.state;sel.setAttribute('aria-label',title+' result');
+   note.rows=2;note.maxLength=1200;note.placeholder='Page, steps, expected result and what happened';note.setAttribute('aria-label',title+' notes');
+   printed.className='printNote';printed.textContent=r.note;note.value=r.note;hint.textContent=r.note?'View notes':'+ Add notes';
+   note.oninput=()=>{r.note=note.value;records.set(id,r);printed.textContent=r.note;hint.textContent=r.note?'View notes':'+ Add notes'};
+   sel.onchange=()=>{r.state=sel.value;records.set(id,r);card.dataset.state=r.state;
+    if(by('issues').checked&&r.state!=='Issue'){draw();by('issues').focus();return}
+    if(r.state==='Issue')fold.open=true;update()};
+   fold.append(hint,note);fold.open=!!r.note||r.state==='Issue';card.append(copy,sel,fold,printed);block.append(card);
+  }
+  if(block.children.length>1)l.append(block);
+ }
+ if(!l.children.length)l.append(element('p','No issues recorded for this site type. Clear the filter to see all tasks.'));
+ update();
+}
+function report(){
+ const lines=['THEME LAUNCH CHECKLIST',by('printTitle').textContent,by('reviewed').textContent+' / '+by('summary').textContent,''];
+ for(const group of active()){
+  lines.push(group.toUpperCase());
+  for(const [id,title,desc] of sections[group]){
+   const r=read(id);
+   lines.push('['+r.state+'] '+title,'  '+desc);
+   if(r.note)lines.push('  Notes — '+r.note.replaceAll('\n','\n  '));
+  }
+  lines.push('');
+ }
+ return lines.join('\n');
+}
+by('issues').onchange=draw;
+by('project').oninput=by('setup').oninput=update;
+by('clear').onclick=()=>{if(!confirm('Clear all results, project details and notes for every site type?'))return;
+ records.clear();by('project').value=by('setup').value='';by('issues').checked=false;draw()};
+by('print').onclick=()=>window.print();
+by('save').onclick=()=>{
+ const a=element('a');a.href=URL.createObjectURL(new Blob([report()],{type:'text/plain;charset=utf-8'}));
+ a.download='theme-launch-report.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+by('profile').onchange=()=>{by('issues').checked=false;draw()};
+draw();
+</script></body></html>
